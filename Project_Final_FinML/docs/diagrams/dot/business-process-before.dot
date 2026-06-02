@@ -1,0 +1,36 @@
+digraph G {
+rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+start [shape=circle, label="start", fillcolor="#E8F5E9"];
+comment [label="Пользователь
+оставляет комментарий", fillcolor="#FFF8E1"];
+published [label="Социальная сеть
+публикует комментарий"];
+flow [label="Комментарий остается
+в общем потоке"];
+complaint [shape=diamond, label="Есть жалоба?", fillcolor="#FFECB3"];
+manual [label="Модератор проверяет
+комментарий вручную"];
+violation [shape=diamond, label="Есть нарушение?", fillcolor="#FFECB3"];
+remove [label="Удаляет или скрывает
+комментарий", fillcolor="#FFCDD2"];
+keep [label="Оставляет комментарий", fillcolor="#E8F5E9"];
+missed [label="Комментарий может
+не попасть на проверку", fillcolor="#FFCDD2"];
+stats [label="Руководитель получает
+неполную статистику", fillcolor="#E3F2FD"];
+end [shape=doublecircle, label="end", fillcolor="#E8F5E9"];
+start -> comment -> published -> flow -> complaint;
+complaint -> manual [label="да"];
+complaint -> missed [label="нет"];
+manual -> violation;
+violation -> remove [label="да"];
+violation -> keep [label="нет"];
+remove -> stats;
+keep -> stats;
+missed -> stats;
+stats -> end;
+}

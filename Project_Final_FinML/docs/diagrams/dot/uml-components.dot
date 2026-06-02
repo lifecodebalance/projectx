@@ -1,0 +1,27 @@
+digraph G {
+rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+input [label="Прием комментариев"];
+broker [label="Очередь событий", fillcolor="#E8F5E9"];
+prep [label="Подготовка текста"];
+ml [label="ML-анализ"];
+risk [label="Оценка риска"];
+queue [label="Очередь модерации"];
+analytics [label="Аналитика"];
+training [label="Обучение модели"];
+db [shape=cylinder, label="База данных"];
+storage [shape=cylinder, label="Сырые данные"];
+registry [shape=cylinder, label="Реестр моделей"];
+input -> broker -> prep -> ml -> risk -> queue;
+risk -> db;
+queue -> db;
+analytics -> db;
+training -> db;
+training -> storage;
+training -> registry;
+prep -> storage;
+ml -> registry;
+}

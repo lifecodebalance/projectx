@@ -1,0 +1,27 @@
+@startuml
+title UML-диаграмма прецедентов
+
+left to right direction
+
+actor "Модератор" as moderator
+actor "Руководитель\nмодерации" as lead
+actor "ML-инженер" as ml
+actor "Администратор" as admin
+
+rectangle "ML-система мониторинга реакций" {
+  usecase "Проверить\nочередь риска" as UC1
+  usecase "Принять решение\nпо комментарию" as UC2
+  usecase "Посмотреть\nаналитику" as UC3
+  usecase "Настроить\nпороги риска" as UC4
+  usecase "Обучить\nмодель" as UC5
+  usecase "Управлять\nдоступами" as UC6
+}
+
+moderator --> UC1
+moderator --> UC2
+lead --> UC3
+lead --> UC4
+ml --> UC5
+ml --> UC4
+admin --> UC6
+@enduml

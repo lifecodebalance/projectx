@@ -1,0 +1,20 @@
+digraph G {
+rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+node [shape=record, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", fontname="DejaVu Sans", fontsize=10];
+User [label="{Пользователь|+id\l+имя\l+роль\l}"];
+Post [label="{Пост|+id\l+типКонтента\l+датаПубликации\l}"];
+Comment [label="{Комментарий|+id\l+текст\l+язык\l+датаСоздания\l}"];
+Prediction [label="{Прогноз модели|+тональность\l+токсичность\l+категорияРиска\l+оценкаРиска\l}"];
+Decision [label="{Решение модератора|+типРешения\l+причина\l+датаРешения\l}"];
+Model [label="{Версия модели|+название\l+версия\l+метрики\l}"];
+User -> Post [label="1..* публикует"];
+User -> Comment [label="1..* пишет"];
+Post -> Comment [label="1..* содержит"];
+Comment -> Prediction [label="1..* имеет"];
+Comment -> Decision [label="1..* проверяется"];
+Model -> Prediction [label="1..* создает"];
+}

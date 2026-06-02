@@ -1,0 +1,27 @@
+digraph G {
+rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+node [shape=ellipse, fillcolor="#F8FBFF"];
+UC1 [label="Проверить
+очередь риска"];
+UC2 [label="Принять решение
+по комментарию"];
+UC3 [label="Посмотреть
+аналитику"];
+UC4 [label="Настроить
+пороги риска"];
+UC5 [label="Обучить
+модель"];
+UC6 [label="Управлять
+доступами"];
+node [shape=box, fillcolor="#FFF8E1"];
+moderator [label="Модератор"];
+lead [label="Руководитель
+модерации"];
+ml [label="ML-инженер"];
+admin [label="Администратор"];
+moderator -> UC1; moderator -> UC2; lead -> UC3; lead -> UC4; ml -> UC5; ml -> UC4; admin -> UC6;
+}

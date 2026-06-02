@@ -1,0 +1,28 @@
+@startuml
+title UML-последовательность: обработка комментария
+
+actor "Пользователь" as user
+participant "Социальная сеть" as social
+participant "ML-система" as system
+participant "Модель" as model
+participant "Очередь модерации" as queue
+actor "Модератор" as moderator
+database "База данных" as db
+
+user -> social : публикует комментарий
+social -> system : передает комментарий
+system -> system : очищает текст
+system -> model : отправляет на анализ
+model --> system : тональность и риск
+system -> db : сохраняет прогноз
+
+alt высокий риск
+  system -> queue : добавляет в очередь
+  moderator -> queue : открывает задачу
+  moderator -> queue : принимает решение
+  queue -> db : сохраняет решение
+else низкий риск
+  system -> db : сохраняет для аналитики
+end
+
+@enduml

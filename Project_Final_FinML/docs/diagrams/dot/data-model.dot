@@ -1,0 +1,24 @@
+digraph G {
+rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+node [shape=record, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", fontname="DejaVu Sans", fontsize=10];
+user [label="{Пользователь|id PK\lимя\lроль\l}"];
+post [label="{Пост|id PK\lтип контента\lдата публикации\l}"];
+comment [label="{Комментарий|id PK\lтекст\lязык\lдата создания\l}"];
+prediction [label="{Прогноз модели|id PK\lтональность\lтоксичность\lкатегория риска\lrisk score\l}"];
+decision [label="{Решение модератора|id PK\lрешение\lпричина\lдата решения\l}"];
+complaint [label="{Жалоба|id PK\lпричина\lдата жалобы\l}"];
+model [label="{Версия модели|id PK\lназвание\lверсия\lметрики\l}"];
+raw [label="{Сырые события|id PK\lтип события\lссылка на хранилище\l}"];
+user -> post [label="публикует 1:N"];
+user -> comment [label="пишет 1:N"];
+post -> comment [label="содержит 1:N"];
+comment -> prediction [label="анализируется 1:N"];
+comment -> decision [label="проверяется 1:N"];
+comment -> complaint [label="получает 1:N"];
+model -> prediction [label="формирует 1:N"];
+raw -> comment [label="источник"];
+}

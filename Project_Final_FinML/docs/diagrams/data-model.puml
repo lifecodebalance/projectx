@@ -1,0 +1,82 @@
+@startuml
+title Структура данных
+
+hide circle
+skinparam linetype ortho
+
+entity "Пользователь" as user {
+  * id
+  --
+  имя
+  роль
+}
+
+entity "Пост" as post {
+  * id
+  --
+  тип контента
+  дата публикации
+}
+
+entity "Комментарий" as comment {
+  * id
+  --
+  текст
+  язык
+  дата создания
+}
+
+entity "Прогноз модели" as prediction {
+  * id
+  --
+  тональность
+  токсичность
+  категория риска
+  оценка риска
+}
+
+entity "Решение модератора" as decision {
+  * id
+  --
+  решение
+  причина
+  дата решения
+}
+
+entity "Жалоба" as complaint {
+  * id
+  --
+  причина
+  дата жалобы
+}
+
+entity "Версия модели" as model {
+  * id
+  --
+  название
+  версия
+  метрики
+}
+
+entity "Сырые события" as raw {
+  * id
+  --
+  тип события
+  ссылка на хранилище
+}
+
+user ||--o{ post : публикует
+user ||--o{ comment : пишет
+post ||--o{ comment : содержит
+comment ||--o{ prediction : анализируется
+comment ||--o{ decision : проверяется
+comment ||--o{ complaint : получает
+model ||--o{ prediction : формирует
+raw ||--o{ comment : источник
+
+note bottom
+PostgreSQL: пользователи, посты, комментарии, решения.
+Объектное хранилище: сырые события и датасеты.
+Реестр моделей: версии и метрики моделей.
+end note
+@enduml

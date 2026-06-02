@@ -1,0 +1,35 @@
+digraph G {
+rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+start [shape=circle, label="start", fillcolor="#E8F5E9"];
+msg1 [label="Пользователь -> Социальная сеть:
+публикует комментарий"];
+msg2 [label="Социальная сеть -> ML-система:
+передает комментарий"];
+msg3 [label="ML-система:
+очищает текст"];
+msg4 [label="ML-система -> Модель:
+отправляет на анализ"];
+msg5 [label="Модель -> ML-система:
+тональность и риск"];
+msg6 [label="ML-система -> БД:
+сохраняет прогноз"];
+high [shape=diamond, label="Высокий риск?", fillcolor="#FFECB3"];
+msg7 [label="ML-система -> Очередь:
+добавляет задачу"];
+msg8 [label="Модератор -> Очередь:
+принимает решение"];
+msg9 [label="Очередь -> БД:
+сохраняет решение"];
+msg10 [label="ML-система -> БД:
+сохраняет для аналитики"];
+end [shape=doublecircle, label="end", fillcolor="#E8F5E9"];
+start -> msg1 -> msg2 -> msg3 -> msg4 -> msg5 -> msg6 -> high;
+high -> msg7 [label="да"];
+msg7 -> msg8 -> msg9 -> end;
+high -> msg10 [label="нет"];
+msg10 -> end;
+}

@@ -1,0 +1,49 @@
+@startuml
+title Архитектура ML-системы
+
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+actor "Пользователь" as user
+actor "Модератор" as moderator
+actor "Руководитель\nмодерации" as lead
+
+component "Социальная сеть" as social
+queue "Очередь событий" as broker
+
+package "ML-система" {
+  component "Прием комментариев" as ingestion
+  component "Подготовка текста" as prep
+  component "ML-анализ" as ml
+  component "Оценка риска" as risk
+  component "Очередь модерации" as queue
+  component "Аналитика" as analytics
+}
+
+database "База данных\nPostgreSQL" as db
+database "Сырые данные\nObject Storage" as storage
+database "Реестр моделей" as registry
+
+user --> social : комментарий
+social --> ingestion : новый комментарий
+ingestion --> broker : событие
+broker --> prep : текст
+prep --> storage : сырые данные
+prep --> ml : очищенный текст
+ml --> registry : версия модели
+ml --> risk : результат анализа
+risk --> db : прогноз и риск
+risk --> queue : высокий риск
+
+moderator --> queue : решение
+queue --> db : история модерации
+db --> analytics : агрегаты
+lead --> analytics : отчеты
+
+note bottom
+Данные распределены:
+операционные данные хранятся в PostgreSQL,
+сырые события - в объектном хранилище,
+версии моделей - в реестре моделей.
+end note
+@enduml

@@ -1,0 +1,40 @@
+digraph G {
+rankdir=LR;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+user [label="Пользователь", fillcolor="#FFF8E1"];
+moderator [label="Модератор", fillcolor="#FFF8E1"];
+lead [label="Руководитель
+модерации", fillcolor="#FFF8E1"];
+social [label="Социальная сеть", fillcolor="#E3F2FD"];
+broker [shape=box, label="Очередь событий
+Kafka/RabbitMQ", fillcolor="#E8F5E9"];
+ingestion [label="Прием комментариев"];
+prep [label="Подготовка текста"];
+ml [label="ML-анализ"];
+risk [label="Оценка риска"];
+queue [label="Очередь модерации"];
+analytics [label="Аналитика"];
+db [shape=cylinder, label="PostgreSQL
+операционные данные", fillcolor="#F5F5F5"];
+storage [shape=cylinder, label="Object Storage
+сырые события", fillcolor="#F5F5F5"];
+registry [shape=cylinder, label="Model Registry
+версии моделей", fillcolor="#F5F5F5"];
+user -> social [label="комментарий"];
+social -> ingestion [label="новый комментарий"];
+ingestion -> broker [label="событие"];
+broker -> prep;
+prep -> storage [label="raw data"];
+prep -> ml [label="очищенный текст"];
+ml -> registry [label="версия модели"];
+ml -> risk [label="классы + score"];
+risk -> db [label="прогноз"];
+risk -> queue [label="high risk"];
+moderator -> queue [label="решение"];
+queue -> db [label="история"];
+db -> analytics [label="агрегаты"];
+lead -> analytics [label="отчеты"];
+}

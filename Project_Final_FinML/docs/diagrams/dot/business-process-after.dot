@@ -1,0 +1,37 @@
+digraph G {
+rankdir=TB;
+graph [fontname="DejaVu Sans", bgcolor="white", ranksep=0.6, nodesep=0.45];
+node [shape=box, style="rounded,filled", fillcolor="#F8FBFF", color="#2B4C7E", penwidth=1.5, fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+
+start [shape=circle, label="start", fillcolor="#E8F5E9"];
+comment [label="Пользователь
+оставляет комментарий", fillcolor="#FFF8E1"];
+transfer [label="Социальная сеть
+передает комментарий
+в ML-систему"];
+clean [label="ML-система
+очищает текст"];
+classify [label="Определяет тональность
+и уровень риска"];
+risk [label="Считает risk score"];
+high [shape=diamond, label="Высокий риск?", fillcolor="#FFECB3"];
+queue [label="Отправляет в
+приоритетную очередь", fillcolor="#FFCDD2"];
+store [label="Сохраняет результат
+для аналитики", fillcolor="#E8F5E9"];
+review [label="Модератор проверяет
+приоритетную очередь", fillcolor="#FFF8E1"];
+decision [label="Модератор принимает
+решение"];
+learn [label="ML-система сохраняет
+решение для обучения"];
+report [label="Руководитель смотрит
+отчеты по рискам", fillcolor="#E3F2FD"];
+end [shape=doublecircle, label="end", fillcolor="#E8F5E9"];
+start -> comment -> transfer -> clean -> classify -> risk -> high;
+high -> queue [label="да"];
+high -> store [label="нет"];
+queue -> review -> decision -> learn -> report -> end;
+store -> report;
+}

@@ -1,0 +1,35 @@
+@startuml
+title UML-диаграмма компонентов
+
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+package "Система мониторинга реакций" {
+  [Прием комментариев] as input
+  [Подготовка текста] as prep
+  [ML-анализ] as ml
+  [Оценка риска] as risk
+  [Очередь модерации] as queue
+  [Аналитика] as analytics
+  [Обучение модели] as training
+}
+
+database "База данных" as db
+database "Сырые данные" as storage
+database "Реестр моделей" as registry
+queue "Очередь событий" as broker
+
+input --> broker
+broker --> prep
+prep --> ml
+ml --> registry
+ml --> risk
+risk --> queue
+risk --> db
+queue --> db
+analytics --> db
+training --> db
+training --> storage
+training --> registry
+prep --> storage
+@enduml
